@@ -19,6 +19,7 @@
             background-color: white;
             padding: 20px;
             border: 1px solid #ccc;
+            box-sizing: border-box;
         }
 
         h1 {
@@ -30,6 +31,7 @@
             color: #0056b3;
             border-bottom: 1px solid #ccc;
             padding-bottom: 5px;
+            margin-top: 30px;
         }
 
         p {
@@ -75,6 +77,8 @@
             position: relative;
             padding: 10px;
             margin-top: 15px;
+            background-color: #fafafa;
+            border: 1px solid #ddd;
         }
 
         .animated {
@@ -90,6 +94,121 @@
             }
         }
 
+        /* TABLE */
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        caption {
+            caption-side: top;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #003366;
+        }
+
+        table, th, td {
+            border: 2px solid black;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        thead {
+            background-color: #cfe2ff;
+        }
+
+        tfoot {
+            background-color: #d9ead3;
+            font-weight: bold;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* FORM */
+        .form-container {
+            margin-top: 20px;
+            background-color: #f8fbff;
+            border: 1px solid #cddff5;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        form {
+            margin-top: 10px;
+        }
+
+        .form-row {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #003366;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        input[type="reset"] {
+            background-color: #6c757d;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #003d80;
+        }
+
+        input[type="reset"]:hover {
+            background-color: #555b61;
+        }
+
         /* Extra small devices (phones, 600px and down) */
         @media only screen and (max-width: 600px) {
             #wrapper {
@@ -103,6 +222,15 @@
 
             p {
                 font-size: 14px;
+            }
+
+            .form-container {
+                padding: 15px;
+            }
+
+            input[type="submit"],
+            input[type="reset"] {
+                width: 100%;
             }
         }
 
@@ -180,9 +308,119 @@
         <li>UDP</li>
     </ul>
 
+    <h2>Таблиця характеристик програмного продукту</h2>
+    <div class="table-wrapper">
+        <table>
+            <caption>Порівняльна таблиця можливостей Wireshark</caption>
+
+            <thead>
+            <tr>
+                <th>Категорія</th>
+                <th>Параметр</th>
+                <th>Опис</th>
+                <th>Рівень важливості</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr>
+                <td rowspan="2">Основні функції</td>
+                <td>Захоплення трафіку</td>
+                <td>Дає змогу перехоплювати пакети даних у режимі реального часу.</td>
+                <td>Високий</td>
+            </tr>
+            <tr>
+                <td>Фільтрація пакетів</td>
+                <td>Дозволяє швидко знаходити потрібні пакети за заданими умовами.</td>
+                <td>Високий</td>
+            </tr>
+            <tr>
+                <td>Безпека</td>
+                <td>Аналіз підозрілої активності</td>
+                <td>Допомагає виявляти помилки конфігурації, аномалії та потенційні загрози.</td>
+                <td>Середній</td>
+            </tr>
+            <tr>
+                <td>Підтримка протоколів</td>
+                <td colspan="2">HTTP, HTTPS, DNS, TCP, UDP та багато інших мережевих протоколів</td>
+                <td>Високий</td>
+            </tr>
+            </tbody>
+
+            <tfoot>
+            <tr>
+                <td colspan="4">Wireshark є одним із найпопулярніших інструментів для аналізу мережевого трафіку.</td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <h2>Форма зворотного зв’язку</h2>
+    <div class="form-container">
+        <p>Заповніть форму, якщо бажаєте надіслати запит щодо програмного продукту <b>Wireshark</b>.</p>
+
+        <form action="#" method="post">
+            <div class="form-row">
+                <label for="first-name">First name:</label>
+                <input
+                        type="text"
+                        id="first-name"
+                        name="first-name"
+                        required
+                        minlength="3"
+                        placeholder="Введіть ім’я">
+            </div>
+
+            <div class="form-row">
+                <label for="last-name">Last name:</label>
+                <input
+                        type="text"
+                        id="last-name"
+                        name="last-name"
+                        required
+                        minlength="3"
+                        placeholder="Введіть прізвище">
+            </div>
+
+            <div class="form-row">
+                <label for="query-type">Type of query:</label>
+                <select id="query-type" name="query-type" required>
+                    <option value="">Оберіть тип запиту</option>
+                    <option value="installation">Питання щодо встановлення</option>
+                    <option value="usage">Питання щодо використання</option>
+                    <option value="troubleshooting">Технічна проблема</option>
+                    <option value="other">Інше</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label for="phone">Phone number:</label>
+                <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Введіть номер телефону">
+            </div>
+
+            <div class="form-row">
+                <label for="message">Your message:</label>
+                <textarea
+                        id="message"
+                        name="message"
+                        required
+                        placeholder="Введіть ваше повідомлення"></textarea>
+            </div>
+
+            <div class="form-buttons">
+                <input type="submit" value="Надіслати">
+                <input type="reset" value="Очистити">
+            </div>
+        </form>
+    </div>
+
     <h2>Офіційний сайт</h2>
     <p>
-        <a href="https://www.wireshark.org/">https://www.wireshark.org/</a>
+        <a href="https://www.wireshark.org/" target="_blank">https://www.wireshark.org/</a>
     </p>
 
 </div>
