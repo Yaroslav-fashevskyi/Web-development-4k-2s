@@ -3,163 +3,245 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wireshark — аналізатор мережевого трафіку</title>
-
+    <title>Wireshark — графічні та мультимедійні елементи</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 0;
+        :root {
+            --primary: #0f4c81;
+            --secondary: #1e88e5;
+            --light: #f5f9ff;
+            --border: #d7e3f2;
+            --text: #1c2630;
+            --shadow: 0 10px 30px rgba(15, 76, 129, 0.12);
         }
 
-        #wrapper {
-            width: 80%;
-            margin: 20px auto;
-            background-color: white;
-            padding: 20px;
-            border: 1px solid #ccc;
+        * {
             box-sizing: border-box;
         }
 
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            background:
+                linear-gradient(rgba(245, 249, 255, 0.93), rgba(245, 249, 255, 0.96)),
+                url('assets/wireshark-format.jpg') center/cover fixed no-repeat;
+        }
+
+        #wrapper {
+            width: min(1100px, 92%);
+            margin: 24px auto;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            animation: fadeUp 1s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         h1 {
-            color: darkblue;
+            color: var(--primary);
             text-align: center;
+            margin-top: 0;
         }
 
         h2 {
-            color: #0056b3;
-            border-bottom: 1px solid #ccc;
-            padding-bottom: 5px;
-            margin-top: 30px;
+            color: var(--secondary);
+            border-bottom: 2px solid #dbe8f7;
+            padding-bottom: 8px;
+            margin-top: 34px;
         }
 
         p {
             font-size: 16px;
-            line-height: 1.5;
-        }
-
-        .main-image {
-            display: block;
-            margin: 20px auto;
-            max-width: 100%;
-            border: 2px solid #999;
+            line-height: 1.65;
         }
 
         .highlight {
-            background-color: #e6f2ff;
-            padding: 10px;
-            border-left: 4px solid blue;
+            background: linear-gradient(90deg, #e7f1ff, #f7fbff);
+            padding: 14px 16px;
+            border-left: 5px solid var(--secondary);
+            border-radius: 10px;
         }
 
-        ul li {
-            margin-bottom: 8px;
+        .hero-image,
+        .main-image,
+        .format-image {
+            border-radius: 14px;
+            border: 1px solid #c9d7e8;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
         }
 
-        a[href] {
-            color: darkred;
-            text-decoration: none;
+        .hero-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 18px auto 8px;
         }
 
-        a[href]:hover {
-            text-decoration: underline;
+        .img-note {
+            text-align: center;
+            font-size: 14px;
+            color: #4a6177;
         }
 
-        img[alt] {
-            border-radius: 8px;
+        .custom-list {
+            list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8' fill='%231e88e5'/%3E%3Cpath d='M5 9l2.2 2.2L13 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            padding-left: 28px;
         }
 
-        div p b {
-            color: #222;
+        .custom-list li {
+            margin-bottom: 10px;
+            padding-left: 6px;
         }
 
-        .box {
-            position: relative;
-            padding: 10px;
-            margin-top: 15px;
-            background-color: #fafafa;
-            border: 1px solid #ddd;
+        .box,
+        .media-box,
+        .video-box,
+        .table-wrapper,
+        .form-container {
+            background: #fbfdff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 4px 14px rgba(15, 76, 129, 0.05);
         }
 
-        .animated {
-            animation: showBlock 2s ease;
-        }
-
-        @keyframes showBlock {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        /* TABLE */
         .table-wrapper {
             overflow-x: auto;
-            margin-top: 15px;
         }
 
         table {
             width: 100%;
-            min-width: 700px;
+            min-width: 720px;
             border-collapse: collapse;
-            margin-top: 10px;
         }
 
         caption {
             caption-side: top;
             font-weight: bold;
             font-size: 18px;
-            margin-bottom: 10px;
-            color: #003366;
+            color: var(--primary);
+            margin-bottom: 12px;
         }
 
         table, th, td {
-            border: 2px solid black;
+            border: 1px solid #9fb8d1;
         }
 
         th, td {
-            padding: 10px;
+            padding: 12px;
             text-align: left;
             vertical-align: top;
         }
 
         thead {
-            background-color: #cfe2ff;
+            background: #dfeeff;
         }
 
         tfoot {
-            background-color: #d9ead3;
+            background: #eef6ff;
             font-weight: bold;
         }
 
         tbody tr:nth-child(even) {
-            background-color: #f9f9f9;
+            background: #f9fcff;
         }
 
-        /* FORM */
-        .form-container {
-            margin-top: 20px;
-            background-color: #f8fbff;
-            border: 1px solid #cddff5;
-            padding: 20px;
-            border-radius: 8px;
+        .formats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 14px;
         }
 
-        form {
-            margin-top: 10px;
+        .format-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            animation: imagePop 0.8s ease;
         }
 
-        .form-row {
-            margin-bottom: 15px;
+        @keyframes imagePop {
+            from {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .format-card h3 {
+            margin: 0 0 12px;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .format-image {
+            width: 100%;
+            max-width: 260px;
+            height: auto;
+            display: block;
+            margin: 0 auto 14px;
+        }
+
+        .media-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 14px;
+        }
+
+        .video-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: 14px;
+        }
+
+        a {
+            color: #9b1c1c;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
         }
 
         label {
             display: block;
             margin-bottom: 6px;
             font-weight: bold;
-            color: #003366;
+            color: var(--primary);
+        }
+
+        .form-row {
+            margin-bottom: 14px;
         }
 
         input[type="text"],
@@ -167,11 +249,10 @@
         select,
         textarea {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #999;
-            border-radius: 4px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #9fb3c8;
             font-size: 15px;
-            box-sizing: border-box;
         }
 
         textarea {
@@ -183,124 +264,97 @@
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
-            margin-top: 10px;
         }
 
         input[type="submit"],
         input[type="reset"] {
-            background-color: #0056b3;
-            color: white;
             border: none;
+            border-radius: 8px;
             padding: 10px 18px;
-            border-radius: 4px;
+            color: white;
             cursor: pointer;
             font-size: 15px;
         }
 
+        input[type="submit"] {
+            background: var(--secondary);
+        }
+
         input[type="reset"] {
-            background-color: #6c757d;
+            background: #6b7280;
         }
 
-        input[type="submit"]:hover {
-            background-color: #003d80;
-        }
+        @media (max-width: 860px) {
+            .media-row {
+                grid-template-columns: 1fr;
+            }
 
-        input[type="reset"]:hover {
-            background-color: #555b61;
-        }
-
-        /* Extra small devices (phones, 600px and down) */
-        @media only screen and (max-width: 600px) {
             #wrapper {
-                width: 95%;
-                padding: 10px;
+                padding: 18px;
             }
+        }
 
+        @media (max-width: 600px) {
             h1 {
-                font-size: 24px;
+                font-size: 28px;
             }
 
-            p {
+            p,
+            li,
+            td,
+            th {
                 font-size: 14px;
             }
 
-            .form-container {
-                padding: 15px;
-            }
-
-            input[type="submit"],
-            input[type="reset"] {
+            .form-buttons input {
                 width: 100%;
-            }
-        }
-
-        /* Small devices (portrait tablets and large phones, 600px and up) */
-        @media only screen and (min-width: 600px) {
-            body {
-                background-color: #f0f8ff;
-            }
-        }
-
-        /* Medium devices (landscape tablets, 768px and up) */
-        @media only screen and (min-width: 768px) {
-            #wrapper {
-                width: 85%;
-            }
-        }
-
-        /* Large devices (laptops/desktops, 992px and up) */
-        @media only screen and (min-width: 992px) {
-            #wrapper {
-                width: 80%;
-            }
-        }
-
-        /* Extra large devices (large laptops and desktops, 1200px and up) */
-        @media only screen and (min-width: 1200px) {
-            #wrapper {
-                width: 70%;
             }
         }
     </style>
 </head>
 <body>
-
-<div id="wrapper" class="animated">
-
+<div id="wrapper">
     <h1>Wireshark</h1>
 
     <p class="highlight">
-        <b>Wireshark</b> — це програма для аналізу мережевого трафіку, яка дозволяє
-        перехоплювати та досліджувати пакети даних у комп’ютерній мережі.
+        <b>Wireshark</b> — це потужний аналізатор мережевого трафіку, який дає змогу
+        перехоплювати, переглядати та досліджувати пакети даних у комп'ютерній мережі.
     </p>
 
-    <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/Wireshark_3.6_screenshot.png"
-         width="500"
-         alt="Інтерфейс Wireshark"
-         class="main-image"
-         style="box-shadow: 2px 2px 8px gray;">
+    <h2>Адаптивне зображення </h2>
+    <picture>
+        <img
+            src="assets/wireshark-480.png"
+            srcset="assets/wireshark-240.png 240w, assets/wireshark-480.png 480w, assets/ws-stats-endpoints960.png 960w"
+            sizes="(max-width: 600px) 100vw, (max-width: 1000px) 80vw, 960px"
+            alt="Інтерфейс Wireshark"
+            class="hero-image">
+    </picture>
 
     <h2>Історія створення</h2>
     <p>
-        Проєкт Wireshark був створений у 1998 році програмістом <b>Gerald Combs</b>.
-        Спочатку програма мала назву <i>Ethereal</i>, але пізніше була перейменована на Wireshark.
+        Проєкт Wireshark був створений у 1998 році програмістом <b>Gerald Combs</b>. Спочатку програма
+        мала назву <i>Ethereal</i>, а пізніше була перейменована на Wireshark.
     </p>
 
     <h2>Основні можливості</h2>
-    <ul>
+    <ul class="custom-list">
         <li>Перехоплення пакетів у реальному часі</li>
         <li>Аналіз мережевих протоколів</li>
-        <li>Система фільтрів</li>
-        <li>Збереження та експорт даних</li>
+        <li>Гнучка система фільтрів</li>
+        <li>Збереження, експорт і перегляд мережевих дампів</li>
     </ul>
 
     <h2>Для чого використовується</h2>
     <div class="box">
-        <p>Wireshark використовується для діагностики мережі, аналізу продуктивності та дослідження безпеки.</p>
+        <p>
+            Wireshark використовується для діагностики мережі, аналізу продуктивності, навчання мережевим технологіям,
+            а також дослідження підозрілої активності в інфраструктурі.
+        </p>
     </div>
 
     <h2>Підтримувані протоколи</h2>
-    <ul>
+    <ul class="custom-list">
         <li>HTTP</li>
         <li>HTTPS</li>
         <li>DNS</li>
@@ -308,11 +362,37 @@
         <li>UDP</li>
     </ul>
 
+    <h2>GIF, PNG, JPG</h2>
+    <div class="media-box">
+
+        <div class="formats-grid">
+            <div class="format-card">
+                <h3>GIF</h3>
+                <img src="assets/wireshark-format.gif" alt="Wireshark у форматі GIF" class="format-image">
+                <p><b>Якість:</b> Good</p>
+                <p><b>Розмір:</b> 372 KB</p>
+            </div>
+
+            <div class="format-card">
+                <h3>PNG</h3>
+                <img src="assets/main-image.png" alt="Wireshark у форматі PNG" class="format-image">
+                <p><b>Якість:</b> Better</p>
+                <p><b>Розмір:</b> 315 KB</p>
+            </div>
+
+            <div class="format-card">
+                <h3>JPG</h3>
+                <img src="assets/wireshark-format.jpg" alt="Wireshark у форматі JPG" class="format-image">
+                <p><b>Якість:</b> Best</p>
+                <p><b>Розмір:</b> 530 KB</p>
+            </div>
+        </div>
+    </div>
+
     <h2>Таблиця характеристик програмного продукту</h2>
     <div class="table-wrapper">
         <table>
             <caption>Порівняльна таблиця можливостей Wireshark</caption>
-
             <thead>
             <tr>
                 <th>Категорія</th>
@@ -321,7 +401,6 @@
                 <th>Рівень важливості</th>
             </tr>
             </thead>
-
             <tbody>
             <tr>
                 <td rowspan="2">Основні функції</td>
@@ -337,7 +416,7 @@
             <tr>
                 <td>Безпека</td>
                 <td>Аналіз підозрілої активності</td>
-                <td>Допомагає виявляти помилки конфігурації, аномалії та потенційні загрози.</td>
+                <td>Допомагає виявляти аномалії, помилки конфігурації та потенційні загрози.</td>
                 <td>Середній</td>
             </tr>
             <tr>
@@ -346,7 +425,6 @@
                 <td>Високий</td>
             </tr>
             </tbody>
-
             <tfoot>
             <tr>
                 <td colspan="4">Wireshark є одним із найпопулярніших інструментів для аналізу мережевого трафіку.</td>
@@ -355,33 +433,30 @@
         </table>
     </div>
 
-    <h2>Форма зворотного зв’язку</h2>
+    <h2>YouTube</h2>
+    <div class="video-box">
+        <div class="video-frame">
+            <iframe
+                src="https://www.youtube.com/embed/qTaOZrDnMzQ?start=45"
+                title="Wireshark Tutorial for Beginners"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <h2>Форма зворотного зв'язку</h2>
     <div class="form-container">
         <p>Заповніть форму, якщо бажаєте надіслати запит щодо програмного продукту <b>Wireshark</b>.</p>
-
         <form action="#" method="post">
             <div class="form-row">
                 <label for="first-name">First name:</label>
-                <input
-                        type="text"
-                        id="first-name"
-                        name="first-name"
-                        required
-                        minlength="3"
-                        placeholder="Введіть ім’я">
+                <input type="text" id="first-name" name="first-name" required minlength="3" placeholder="Введіть ім'я">
             </div>
-
             <div class="form-row">
                 <label for="last-name">Last name:</label>
-                <input
-                        type="text"
-                        id="last-name"
-                        name="last-name"
-                        required
-                        minlength="3"
-                        placeholder="Введіть прізвище">
+                <input type="text" id="last-name" name="last-name" required minlength="3" placeholder="Введіть прізвище">
             </div>
-
             <div class="form-row">
                 <label for="query-type">Type of query:</label>
                 <select id="query-type" name="query-type" required>
@@ -392,25 +467,14 @@
                     <option value="other">Інше</option>
                 </select>
             </div>
-
             <div class="form-row">
                 <label for="phone">Phone number:</label>
-                <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        placeholder="Введіть номер телефону">
+                <input type="tel" id="phone" name="phone" placeholder="Введіть номер телефону">
             </div>
-
             <div class="form-row">
                 <label for="message">Your message:</label>
-                <textarea
-                        id="message"
-                        name="message"
-                        required
-                        placeholder="Введіть ваше повідомлення"></textarea>
+                <textarea id="message" name="message" required placeholder="Введіть ваше повідомлення"></textarea>
             </div>
-
             <div class="form-buttons">
                 <input type="submit" value="Надіслати">
                 <input type="reset" value="Очистити">
@@ -419,11 +483,7 @@
     </div>
 
     <h2>Офіційний сайт</h2>
-    <p>
-        <a href="https://www.wireshark.org/" target="_blank">https://www.wireshark.org/</a>
-    </p>
-
+    <p><a href="https://www.wireshark.org/" target="_blank">https://www.wireshark.org/</a></p>
 </div>
-
 </body>
 </html>
