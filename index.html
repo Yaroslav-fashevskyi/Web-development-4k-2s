@@ -12,6 +12,7 @@
             --border: #d7e3f2;
             --text: #1c2630;
             --shadow: 0 10px 30px rgba(15, 76, 129, 0.12);
+            --tab-red: #c70000;
         }
 
         * {
@@ -23,8 +24,8 @@
             font-family: Arial, sans-serif;
             color: var(--text);
             background:
-                linear-gradient(rgba(245, 249, 255, 0.93), rgba(245, 249, 255, 0.96)),
-                url('assets/wireshark-format.jpg') center/cover fixed no-repeat;
+                    linear-gradient(rgba(245, 249, 255, 0.93), rgba(245, 249, 255, 0.96)),
+                    url('assets/wireshark-format.jpg') center/cover fixed no-repeat;
         }
 
         #wrapper {
@@ -109,7 +110,8 @@
         .media-box,
         .video-box,
         .table-wrapper,
-        .form-container {
+        .form-container,
+        .tabs-demo-box {
             background: #fbfdff;
             border: 1px solid var(--border);
             border-radius: 14px;
@@ -284,6 +286,208 @@
             background: #6b7280;
         }
 
+        /* Tabs */
+        .tabs-wrapper {
+            margin-top: 16px;
+        }
+
+        .tabs-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0 0 14px;
+            color: #222;
+        }
+
+        .tabs {
+            width: min(520px, 100%);
+            margin-bottom: 18px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            background: var(--tab-red);
+        }
+
+        .tab-btn {
+            border: 0;
+            background: var(--tab-red);
+            color: #fff;
+            padding: 10px 24px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background: #aa0000;
+        }
+
+        .tab-btn.active {
+            background: #fff;
+            color: #c95e5e;
+        }
+
+        .tab-content {
+            padding: 16px 4px 0;
+            font-size: 18px;
+            color: #333;
+            min-height: 52px;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* Success Modal */
+        .success-modal {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(20, 24, 32, 0.38);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.28s ease, visibility 0.28s ease;
+            z-index: 1000;
+        }
+
+        .success-modal.show {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .success-modal__dialog {
+            width: min(980px, 96vw);
+            min-height: 72vh;
+            background: #f5f5f5;
+            border: 8px solid #111223;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 48px 24px;
+            transform: scale(0.92) translateY(20px);
+            transition: transform 0.32s ease;
+            position: relative;
+        }
+
+        .success-modal.show .success-modal__dialog {
+            transform: scale(1) translateY(0);
+        }
+
+        .success-modal__icon {
+            width: 154px;
+            height: 154px;
+            border-radius: 50%;
+            background: #32b86f;
+            border: 14px solid #d8f1e2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: successPulse 0.7s ease;
+            margin: 0 auto 34px;
+            flex-shrink: 0;
+        }
+
+        .success-modal__icon svg {
+            width: 82px;
+            height: 82px;
+            display: block;
+        }
+
+        .check-circle {
+            fill: none;
+        }
+
+        .check-mark {
+            fill: none;
+            stroke: white;
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+        }
+
+        .success-modal.show .check-mark {
+            animation: drawCheck 0.5s ease forwards;
+            animation-delay: 0.3s;
+        }
+
+        .success-modal__title {
+            margin: 0 auto 22px;
+            width: 100%;
+            max-width: 760px;
+            font-size: clamp(36px, 4vw, 56px);
+            color: #3d3d3d;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.1;
+            border: 0;
+            padding: 0;
+        }
+
+        .success-modal__text {
+            margin: 0 auto 28px;
+            width: 100%;
+            max-width: 760px;
+            font-size: clamp(20px, 2vw, 28px);
+            line-height: 1.25;
+            color: #555555;
+            text-align: center;
+        }
+
+        .success-modal__close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 6px;
+            background: #e4e4e4;
+            color: #555555;
+            font-size: 18px;
+            padding: 12px 26px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+            margin: 0 auto;
+        }
+
+        .success-modal__close:hover {
+            background: #d8d8d8;
+            transform: translateY(-1px);
+        }
+
+        @keyframes successPulse {
+            0% {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+            60% {
+                transform: scale(1.06);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes drawCheck {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
         @media (max-width: 860px) {
             .media-row {
                 grid-template-columns: 1fr;
@@ -309,6 +513,11 @@
             .form-buttons input {
                 width: 100%;
             }
+
+            .tab-btn {
+                flex: 1 1 50%;
+                text-align: center;
+            }
         }
     </style>
 </head>
@@ -321,14 +530,14 @@
         перехоплювати, переглядати та досліджувати пакети даних у комп'ютерній мережі.
     </p>
 
-    <h2>Адаптивне зображення </h2>
+    <h2>Адаптивне зображення</h2>
     <picture>
         <img
-            src="assets/wireshark-480.png"
-            srcset="assets/wireshark-240.png 240w, assets/wireshark-480.png 480w, assets/ws-stats-endpoints960.png 960w"
-            sizes="(max-width: 600px) 100vw, (max-width: 1000px) 80vw, 960px"
-            alt="Інтерфейс Wireshark"
-            class="hero-image">
+                src="assets/wireshark-480.png"
+                srcset="assets/wireshark-240.png 240w, assets/wireshark-480.png 480w, assets/ws-stats-endpoints960.png 960w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1000px) 80vw, 960px"
+                alt="Інтерфейс Wireshark"
+                class="hero-image">
     </picture>
 
     <h2>Історія створення</h2>
@@ -364,7 +573,6 @@
 
     <h2>GIF, PNG, JPG</h2>
     <div class="media-box">
-
         <div class="formats-grid">
             <div class="format-card">
                 <h3>GIF</h3>
@@ -437,10 +645,10 @@
     <div class="video-box">
         <div class="video-frame">
             <iframe
-                src="https://www.youtube.com/embed/qTaOZrDnMzQ?start=45"
-                title="Wireshark Tutorial for Beginners"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
+                    src="https://www.youtube.com/embed/qTaOZrDnMzQ?start=45"
+                    title="Wireshark Tutorial for Beginners"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
             </iframe>
         </div>
     </div>
@@ -448,7 +656,7 @@
     <h2>Форма зворотного зв'язку</h2>
     <div class="form-container">
         <p>Заповніть форму, якщо бажаєте надіслати запит щодо програмного продукту <b>Wireshark</b>.</p>
-        <form action="#" method="post">
+        <form action="#" method="post" id="feedback-form">
             <div class="form-row">
                 <label for="first-name">First name:</label>
                 <input type="text" id="first-name" name="first-name" required minlength="3" placeholder="Введіть ім'я">
@@ -482,8 +690,132 @@
         </form>
     </div>
 
+    <h2>Вкладки з текстовим контентом</h2>
+    <div class="tabs-demo-box">
+        <div class="tabs-wrapper">
+            <p class="tabs-title">Event: Click</p>
+            <div class="tabs" id="click-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab-group="click" data-tab="click1">tag1</button>
+                    <button class="tab-btn" data-tab-group="click" data-tab="click2">tag2</button>
+                    <button class="tab-btn" data-tab-group="click" data-tab="click3">tag3</button>
+                    <button class="tab-btn" data-tab-group="click" data-tab="click4">tag4</button>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="click1">Content 1. Wireshark дозволяє аналізувати мережеві пакети в реальному часі.</div>
+                    <div class="tab-pane" id="click2">Content 2. Інструмент підтримує велику кількість мережевих протоколів.</div>
+                    <div class="tab-pane" id="click3">Content 3. За допомогою фільтрів можна швидко знаходити потрібні пакети.</div>
+                    <div class="tab-pane" id="click4">Content 4. Wireshark широко використовується для діагностики мереж та безпеки.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs-wrapper">
+            <p class="tabs-title">Event: mouseover</p>
+            <div class="tabs" id="hover-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab-group="hover" data-tab="hover1">tag5</button>
+                    <button class="tab-btn" data-tab-group="hover" data-tab="hover2">tag6</button>
+                    <button class="tab-btn" data-tab-group="hover" data-tab="hover3">tag7</button>
+                    <button class="tab-btn" data-tab-group="hover" data-tab="hover4">tag8</button>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="hover1">Content 5. Захоплення трафіку допомагає виявити мережеві проблеми.</div>
+                    <div class="tab-pane" id="hover2">Content 6. Аналіз HTTP, DNS, TCP і UDP є базовою можливістю програми.</div>
+                    <div class="tab-pane" id="hover3">Content 7. Wireshark зручний для навчання мережевим технологіям.</div>
+                    <div class="tab-pane" id="hover4">Content 8. Програма часто використовується адміністраторами та фахівцями з безпеки.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <h2>Офіційний сайт</h2>
     <p><a href="https://www.wireshark.org/" target="_blank">https://www.wireshark.org/</a></p>
 </div>
+
+<div class="success-modal" id="success-modal" aria-hidden="true">
+    <div class="success-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="success-title">
+        <div class="success-modal__icon" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+                <circle class="check-circle" cx="50" cy="50" r="40"></circle>
+                <path class="check-mark" d="M30 52 L45 65 L70 38"></path>
+            </svg>
+        </div>
+        <h2 class="success-modal__title" id="success-title">Successfully submitted!</h2>
+        <p class="success-modal__text">We appreciate you reaching out to our team and will be in touch shortly.</p>
+        <button type="button" class="success-modal__close" id="success-close">Close</button>
+    </div>
+</div>
+
+<script>
+    const feedbackForm = document.getElementById('feedback-form');
+    const successModal = document.getElementById('success-modal');
+    const successClose = document.getElementById('success-close');
+
+    function openSuccessModal() {
+        successModal.classList.remove('show');
+        void successModal.offsetWidth;
+        successModal.classList.add('show');
+        successModal.setAttribute('aria-hidden', 'false');
+        successClose.focus();
+    }
+
+    function closeSuccessModal() {
+        successModal.classList.remove('show');
+        successModal.setAttribute('aria-hidden', 'true');
+    }
+
+    feedbackForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        if (!feedbackForm.checkValidity()) {
+            feedbackForm.reportValidity();
+            return;
+        }
+
+        openSuccessModal();
+        feedbackForm.reset();
+    });
+
+    successClose.addEventListener('click', closeSuccessModal);
+
+    successModal.addEventListener('click', function (event) {
+        if (event.target === successModal) {
+            closeSuccessModal();
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && successModal.classList.contains('show')) {
+            closeSuccessModal();
+        }
+    });
+
+    function activateTab(group, tabId) {
+        const buttons = document.querySelectorAll(`[data-tab-group="${group}"]`);
+        const panes = document.querySelectorAll(`.tab-pane[id^="${group}"]`);
+
+        buttons.forEach(button => {
+            button.classList.toggle('active', button.dataset.tab === tabId);
+        });
+
+        panes.forEach(pane => {
+            pane.classList.toggle('active', pane.id === tabId);
+        });
+    }
+
+    document.querySelectorAll('[data-tab-group="click"]').forEach(button => {
+        button.addEventListener('click', function () {
+            activateTab('click', this.dataset.tab);
+        });
+    });
+
+    document.querySelectorAll('[data-tab-group="hover"]').forEach(button => {
+        button.addEventListener('mouseover', function () {
+            activateTab('hover', this.dataset.tab);
+        });
+    });
+</script>
+
 </body>
 </html>
